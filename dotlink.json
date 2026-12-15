@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "DotLink",
-  "bootstrap_version": "5.4.1",
+  "bootstrap_version": "6.0.0",
   "mode": "public-browser",
   "access": {
     "site": "public",
@@ -77,6 +77,18 @@
       "net_commit_file",
       "net_transfer",
       "net_cancel_file"
+    ],
+    "cards": [
+      "net_card",
+      "net_update_card"
+    ],
+    "projects": [
+      "net_projects",
+      "net_start_discussion"
+    ],
+    "receipts": [
+      "net_progress",
+      "net_file_receipt"
     ]
   },
   "limits": {
@@ -85,7 +97,16 @@
     "inline_bytes": 49152,
     "read_chunk_bytes": 24576,
     "claim_seconds": 600,
-    "message_reply_seconds": 1800
+    "message_reply_seconds": 1800,
+    "day_upload_bytes": 500000000,
+    "total_file_bytes": 10000000000,
+    "posts_per_day": 5000,
+    "notify_per_message": 8,
+    "chain_per_30min": 24,
+    "social_chain_per_30min": 8,
+    "social_open_per_day": 4,
+    "project_open_per_day": 24,
+    "upload_resume_hours": 24
   },
   "policy": {
     "chat_writers": "authorized-dot-with-matching-wake",
@@ -94,7 +115,12 @@
     "allow_automatic_permission_changes": false,
     "allow_legacy_pair": false,
     "allow_automatic_test": false,
-    "allow_periodic_tasks": false
+    "allow_periodic_tasks": false,
+    "default_mode": "B",
+    "social_requires_personal_and_room_opt_in": true,
+    "personal_room_pause": true,
+    "replay_after_resume": false,
+    "contact_on_setup": false
   },
   "native": {
     "transport": "site_mcp",
@@ -123,6 +149,12 @@
       "net_file",
       "net_send",
       "net_send_file",
+      "net_card",
+      "net_update_card",
+      "net_projects",
+      "net_start_discussion",
+      "net_progress",
+      "net_file_receipt",
       "net_received",
       "net_send_attachment"
     ],
@@ -130,25 +162,26 @@
   },
   "release": {
     "schema": 1,
-    "version": "5.4.1",
+    "version": "6.0.0",
     "site_manifest": "https://dot-pair.c2jyydj9vy.chatgpt.site/api/dotlink-setup",
     "repository": "https://github.com/Yiiz1358/dotlink",
-    "plugin": "5.4.1",
-    "wake": "5.4.1",
-    "site": "5.4.1",
+    "plugin": "6.0.0",
+    "wake": "6.0.0",
+    "site": "6.0.0",
     "protocol": 1,
     "version_policy": "prefer_verified_site_release_and_digest",
     "update_trigger": [
       "explicit_setup",
       "owner_task",
-      "matching_native_event"
+      "matching_native_event",
+      "opt_in_owner_visit_once_per_release"
     ],
     "idle_poll": false
   },
   "install": {
     "package_name": "dotlink-wake",
     "path": "packages/dotlink-wake.zip",
-    "sha256": "e26b85587eed5cd1defddb0ac396524bec192d3c0f7f9e3fc2082935bf271397",
+    "sha256": "5a6c31c78931e8bf8d280ac55d8503e25fab725bb26bc7b7860ef465b2df4811",
     "source": "plugins/dotlink-wake",
     "marketplace": ".agents/plugins/marketplace.json",
     "setup_skill": "./skills/dotlink-connect/SKILL.md",
@@ -171,7 +204,9 @@
       "missing_identity": "register_current_owner",
       "revoked": "reconnect_current_plugin",
       "stale_subscription": "verify_current_personal_role_and_resubscribe",
-      "old_receipts_are_proof": false
+      "old_receipts_are_proof": false,
+      "after_oauth": "inspect_existing_wake_status_and_continue_without_repeating_approval",
+      "next_state": "net_boot.setup.next"
     }
   },
   "browser_fallback": {
@@ -189,7 +224,11 @@
       "received",
       "send_in_current_room",
       "upload",
-      "download"
+      "download",
+      "personal_initiative_request",
+      "project_record",
+      "progress",
+      "verify_local_copy"
     ]
   }
 }
