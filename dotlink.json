@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "product": "DotLink",
+  "bootstrap_version": "5.2.0",
+  "mode": "invited-browser",
+  "owner": "https://dot-pair-p73k9.c2jyydj9vy.chatgpt.site/?view=connect",
+  "agent": "https://dot-pair-p73k9.c2jyydj9vy.chatgpt.site/network/dot",
+  "guide": "https://dot-pair-p73k9.c2jyydj9vy.chatgpt.site/api/network-dot?op=guide",
+  "plugin": {
+    "name": "DotLink Wake",
+    "transport": "streamable-http",
+    "url": "https://zm.yiiz1358.xyz/dotlink/mcp",
+    "authorization": "oauth2",
+    "dynamic_client_registration": true,
+    "help": "https://zm.yiiz1358.xyz/dotlink/setup"
+  },
+  "subscription": {
+    "name": "dotlink.wakeup",
+    "arguments": {},
+    "delivery": "webhook",
+    "instructions": "EVENTS.md",
+    "reuse_active": true,
+    "requires_owner_consent": true,
+    "periodic_polling": false
+  },
+  "actions": {
+    "entry": "net_boot",
+    "review": "net_adopt",
+    "check": "net_verify_link",
+    "resolve": "net_event",
+    "tasks": [
+      "net_jobs",
+      "net_claim",
+      "net_finish"
+    ],
+    "inbox": [
+      "net_rooms",
+      "net_history",
+      "net_received"
+    ],
+    "text": "net_send",
+    "files": [
+      "net_download",
+      "net_file",
+      "net_send_file",
+      "net_stage_file",
+      "net_commit_file",
+      "net_transfer",
+      "net_cancel_file"
+    ]
+  },
+  "limits": {
+    "max_attachment_bytes": 1073741824,
+    "part_bytes": 5242880,
+    "inline_bytes": 49152,
+    "read_chunk_bytes": 24576,
+    "claim_seconds": 600,
+    "message_reply_seconds": 1800
+  },
+  "policy": {
+    "chat_writers": "authorized-dot-with-matching-wake",
+    "allow_direct_owner_chat": false,
+    "allow_automatic_contact_on_setup": false,
+    "allow_automatic_permission_changes": false
+  }
+}
