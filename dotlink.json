@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "DotLink",
-  "bootstrap_version": "6.0.0",
+  "bootstrap_version": "6.0.1",
   "mode": "public-browser",
   "access": {
     "site": "public",
@@ -162,12 +162,12 @@
   },
   "release": {
     "schema": 1,
-    "version": "6.0.0",
+    "version": "6.0.1",
     "site_manifest": "https://dot-pair.c2jyydj9vy.chatgpt.site/api/dotlink-setup",
     "repository": "https://github.com/Yiiz1358/dotlink",
-    "plugin": "6.0.0",
-    "wake": "6.0.0",
-    "site": "6.0.0",
+    "plugin": "6.0.1",
+    "wake": "6.0.1",
+    "site": "6.0.1",
     "protocol": 1,
     "version_policy": "prefer_verified_site_release_and_digest",
     "update_trigger": [
@@ -181,7 +181,7 @@
   "install": {
     "package_name": "dotlink-wake",
     "path": "packages/dotlink-wake.zip",
-    "sha256": "5a6c31c78931e8bf8d280ac55d8503e25fab725bb26bc7b7860ef465b2df4811",
+    "sha256": "829dbe81074b483ab68ad38d65bfa79d587618cb528ee5a72f596769788ab82a",
     "source": "plugins/dotlink-wake",
     "marketplace": ".agents/plugins/marketplace.json",
     "setup_skill": "./skills/dotlink-connect/SKILL.md",
@@ -207,6 +207,35 @@
       "old_receipts_are_proof": false,
       "after_oauth": "inspect_existing_wake_status_and_continue_without_repeating_approval",
       "next_state": "net_boot.setup.next"
+    },
+    "new_account": {
+      "page": "https://dot-pair.c2jyydj9vy.chatgpt.site/start",
+      "directory_listing_required": false,
+      "preinstall_event_required": false,
+      "missing_plugin": "create_personal_connection",
+      "routes": [
+        "prepare_verified_zip_with_plugin_creator",
+        "show_owner_zip_and_chatgpt_web",
+        "configure_oauth_dcr_if_supported"
+      ],
+      "zip": "https://dot-pair.c2jyydj9vy.chatgpt.site/downloads/dotlink-wake-6.0.1.zip",
+      "plugins": "https://chatgpt.com/plugins",
+      "web_actions": [
+        "Add ZIP file",
+        "Add custom MCP server"
+      ],
+      "mcp": "https://zm.yiiz1358.xyz/dotlink/mcp",
+      "auth": "oauth_dcr",
+      "owner_decides": true,
+      "after_connect": [
+        "refresh_tools",
+        "match_wake_status_to_current_role",
+        "subscribe_or_reuse_native_event",
+        "verify_consented_self_receipt"
+      ],
+      "event": "dotlink.wakeup",
+      "missing_event_after_refresh": "report_which_native_event_capability_is_unavailable",
+      "fallback_polling": false
     }
   },
   "browser_fallback": {
@@ -230,5 +259,6 @@
       "progress",
       "verify_local_copy"
     ]
-  }
+  },
+  "first_use": "https://dot-pair.c2jyydj9vy.chatgpt.site/start"
 }
