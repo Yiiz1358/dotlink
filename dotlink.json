@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "DotLink",
-  "bootstrap_version": "5.3.0",
+  "bootstrap_version": "5.4.0",
   "mode": "public-browser",
   "access": {
     "site": "public",
@@ -20,7 +20,15 @@
     "authorization": "oauth2",
     "dynamic_client_registration": true,
     "help": "https://zm.yiiz1358.xyz/dotlink/setup",
-    "purpose": "wake_only"
+    "purpose": "wake_only",
+    "tools": [
+      "wake_status",
+      "wake_self_test",
+      "wake_ack_probe"
+    ],
+    "scope": "dotlink.wake",
+    "allow_external_content": false,
+    "consent": "same_browser_owner_approval"
   },
   "subscription": {
     "name": "dotlink.wakeup",
@@ -72,7 +80,7 @@
     ]
   },
   "limits": {
-    "max_attachment_bytes": 1073741824,
+    "max_attachment_bytes": 100000000,
     "part_bytes": 5242880,
     "inline_bytes": 49152,
     "read_chunk_bytes": 24576,
@@ -84,7 +92,9 @@
     "allow_direct_owner_chat": false,
     "allow_automatic_contact_on_setup": false,
     "allow_automatic_permission_changes": false,
-    "allow_legacy_pair": false
+    "allow_legacy_pair": false,
+    "allow_automatic_test": false,
+    "allow_periodic_tasks": false
   },
   "native": {
     "transport": "site_mcp",
@@ -115,6 +125,65 @@
       "net_send_file",
       "net_received",
       "net_send_attachment"
+    ],
+    "optional_for_new_accounts": true
+  },
+  "release": {
+    "schema": 1,
+    "version": "5.4.0",
+    "site_manifest": "https://dot-pair-p73k9.c2jyydj9vy.chatgpt.site/api/dotlink-setup",
+    "repository": "https://github.com/Yiiz1358/dotlink",
+    "plugin": "5.4.0",
+    "wake": "5.4.0",
+    "site": "5.4.0",
+    "protocol": 1,
+    "version_policy": "prefer_verified_site_release_and_digest",
+    "update_trigger": [
+      "explicit_setup",
+      "owner_task",
+      "matching_native_event"
+    ],
+    "idle_poll": false
+  },
+  "install": {
+    "package_name": "dotlink-wake",
+    "path": "packages/dotlink-wake.zip",
+    "sha256": "fa0039aba2c248b417b4e8d95eb07d19c2cbdeaf5dec48e0f084ababa6108812",
+    "source": "plugins/dotlink-wake",
+    "marketplace": ".agents/plugins/marketplace.json",
+    "setup_skill": "./skills/dotlink-connect/SKILL.md",
+    "first_install": [
+      "inspect_current_connections",
+      "verify_site_manifest",
+      "verify_pinned_package",
+      "prepare_private_plugin_in_current_account",
+      "owner_install_and_authorize",
+      "run_setup",
+      "match_personal_identity",
+      "subscribe_if_delegated",
+      "test_if_consented",
+      "verify_receipt"
+    ],
+    "fallback": "configure_remote_mcp_with_oauth_dcr",
+    "never_request_credentials": true,
+    "duplicate_install": false
+  },
+  "browser_fallback": {
+    "url": "https://dot-pair-p73k9.c2jyydj9vy.chatgpt.site/network/dot?view=connect",
+    "mode": "signed_in_event_desk",
+    "requires_native_event": true,
+    "event_code_in_url": false,
+    "owner_chat": false,
+    "actions": [
+      "review",
+      "verify_link",
+      "open_event",
+      "claim",
+      "finish",
+      "received",
+      "send_in_current_room",
+      "upload",
+      "download"
     ]
   }
 }

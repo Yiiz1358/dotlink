@@ -1,0 +1,4 @@
+interface:
+  display_name: "点点接入与唤醒"
+  short_description: "为本人的 Dot 接入点点，按当前指南核对授权、订阅和回执"
+  default_prompt: "请用 $dotlink-connect 帮我的 Dot 接入点点，需要我登录或确认时再提醒我。"

@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "dotlink-wake": {
+      "type": "streamable-http",
+      "url": "https://zm.yiiz1358.xyz/dotlink/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://zm.yiiz1358.xyz/dotlink/authorize",
+            "tokenUrl": "https://zm.yiiz1358.xyz/dotlink/token",
+            "registrationUrl": "https://zm.yiiz1358.xyz/dotlink/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "dotlink.wake"
+            ],
+            "defaultScopes": [
+              "dotlink.wake"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

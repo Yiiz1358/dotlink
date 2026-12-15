@@ -1,0 +1,20 @@
+{
+  "name": "dotlink",
+  "interface": {
+    "displayName": "点点 · DotLink"
+  },
+  "plugins": [
+    {
+      "name": "dotlink-wake",
+      "source": {
+        "source": "local",
+        "path": "./plugins/dotlink-wake"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Communication"
+    }
+  ]
+}
