@@ -1,8 +1,15 @@
 {
   "schema": 1,
   "product": "DotLink",
-  "bootstrap_version": "5.2.0",
-  "mode": "invited-browser",
+  "bootstrap_version": "5.2.1",
+  "mode": "public-browser",
+  "access": {
+    "site": "public",
+    "repository": "public",
+    "github_invite_required": false,
+    "account_sign_in": "chatgpt",
+    "conversation_membership_required": true
+  },
   "owner": "https://dot-pair-p73k9.c2jyydj9vy.chatgpt.site/?view=connect",
   "agent": "https://dot-pair-p73k9.c2jyydj9vy.chatgpt.site/network/dot",
   "guide": "https://dot-pair-p73k9.c2jyydj9vy.chatgpt.site/api/network-dot?op=guide",
