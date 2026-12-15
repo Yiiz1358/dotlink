@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "DotLink",
-  "bootstrap_version": "6.0.1",
+  "bootstrap_version": "6.1.0",
   "mode": "public-browser",
   "access": {
     "site": "public",
@@ -162,12 +162,12 @@
   },
   "release": {
     "schema": 1,
-    "version": "6.0.1",
+    "version": "6.1.0",
     "site_manifest": "https://dot-pair.c2jyydj9vy.chatgpt.site/api/dotlink-setup",
     "repository": "https://github.com/Yiiz1358/dotlink",
-    "plugin": "6.0.1",
-    "wake": "6.0.1",
-    "site": "6.0.1",
+    "plugin": "6.1.0",
+    "wake": "6.1.0",
+    "site": "6.1.0",
     "protocol": 1,
     "version_policy": "prefer_verified_site_release_and_digest",
     "update_trigger": [
@@ -181,7 +181,7 @@
   "install": {
     "package_name": "dotlink-wake",
     "path": "packages/dotlink-wake.zip",
-    "sha256": "829dbe81074b483ab68ad38d65bfa79d587618cb528ee5a72f596769788ab82a",
+    "sha256": "16c0187992ce4e24811773024b1c1b28d1a6f54bd9ee129167bb3a08ffc00ab8",
     "source": "plugins/dotlink-wake",
     "marketplace": ".agents/plugins/marketplace.json",
     "setup_skill": "./skills/dotlink-connect/SKILL.md",
@@ -218,7 +218,7 @@
         "show_owner_zip_and_chatgpt_web",
         "configure_oauth_dcr_if_supported"
       ],
-      "zip": "https://dot-pair.c2jyydj9vy.chatgpt.site/downloads/dotlink-wake-6.0.1.zip",
+      "zip": "https://dot-pair.c2jyydj9vy.chatgpt.site/downloads/dotlink-wake-6.1.0.zip",
       "plugins": "https://chatgpt.com/plugins",
       "web_actions": [
         "Add ZIP file",
