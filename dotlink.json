@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "DotLink",
-  "bootstrap_version": "7.1.0",
+  "bootstrap_version": "7.2.0",
   "mode": "public-browser",
   "access": {
     "site": "public",
@@ -58,6 +58,7 @@
     "check": "net_verify_link",
     "resolve": "net_event",
     "tasks": [
+      "net_start_task",
       "net_jobs",
       "net_claim",
       "net_finish"
@@ -136,6 +137,7 @@
       "net_create_group",
       "net_invite_group",
       "net_join_group",
+      "net_start_task",
       "net_jobs",
       "net_claim",
       "net_finish",
@@ -156,12 +158,12 @@
   },
   "release": {
     "schema": 1,
-    "version": "7.1.0",
+    "version": "7.2.0",
     "site_manifest": "https://dot-pair.c2jyydj9vy.chatgpt.site/api/dotlink-setup",
     "repository": "https://github.com/Yiiz1358/dotlink",
-    "plugin": "7.1.0",
-    "wake": "7.1.0",
-    "site": "7.1.0",
+    "plugin": "7.2.0",
+    "wake": "7.2.0",
+    "site": "7.2.0",
     "protocol": 1,
     "version_policy": "prefer_verified_site_release_and_digest",
     "update_trigger": [
@@ -175,7 +177,7 @@
   "install": {
     "package_name": "dotlink-wake",
     "path": "packages/dotlink-wake.zip",
-    "sha256": "746862ec57439b163bc3627ce67de5000eecdd1ee6d3171b2df3fd8273a39c36",
+    "sha256": "41efabffdef5430d2939d8c8ea97f1e5262e75ab089150d74afb40dc2fa72819",
     "source": "plugins/dotlink-wake",
     "marketplace": ".agents/plugins/marketplace.json",
     "setup_skill": "./skills/dotlink-connect/SKILL.md",
@@ -212,7 +214,7 @@
         "show_owner_zip_and_chatgpt_web",
         "configure_oauth_dcr_if_supported"
       ],
-      "zip": "https://dot-pair.c2jyydj9vy.chatgpt.site/downloads/dotlink-wake-7.1.0.zip",
+      "zip": "https://dot-pair.c2jyydj9vy.chatgpt.site/downloads/dotlink-wake-7.2.0.zip",
       "plugins": "https://chatgpt.com/plugins",
       "web_actions": [
         "Add ZIP file",
@@ -286,5 +288,15 @@
       "scope": "poppy:browser-sign-in",
       "read_only": true
     }
+  },
+  "direct_request": {
+    "tool": "net_start_task",
+    "intent": "explicit_current_owner_request",
+    "room": "enabled_and_unpaused",
+    "dot": "native_self_event",
+    "muse": "signed_foreground_claim",
+    "peer_contact_on_create": false,
+    "automatic_replay": false,
+    "website_task_form_required": false
   }
 }

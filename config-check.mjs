@@ -65,7 +65,10 @@ assert.equal(c.webmcp.fallback,true);
 assert.equal(c.plugin.purpose,"wake_only");
 assert.equal(c.subscription.require_current_personal_role,true);
 assert.equal(c.policy.allow_legacy_pair,false);
-assert.equal(c.native.tools.length,28);
+assert.equal(c.native.tools.length,29);
+assert.ok(c.native.tools.includes("net_start_task")&&c.actions.tasks.includes("net_start_task"));
+assert.equal(c.direct_request.tool,"net_start_task");
+assert.equal(c.direct_request.peer_contact_on_create,false);
 assert.equal(c.policy.default_mode,"B");
 assert.equal(c.policy.social_requires_personal_and_room_opt_in,true);
 assert.equal(c.policy.personal_room_pause,true);
@@ -89,6 +92,7 @@ assert.deepEqual(c.webmcp.browser_only,["net_local_cache"]);
 assert.deepEqual(c.actions.files,["net_repository","net_repo_propose","net_repo_confirm","net_repo_withdraw","net_share_file","net_file_ref"]);
 for (const retired of ["net_download","net_file","net_send_file","net_send_attachment","net_offers","net_projects"])assert.ok(!c.native.tools.includes(retired));
 for(const doc of [load("./README.md"),load("./EVENTS.md"),skill]) {
+ assert.ok(doc.includes("net_start_task"));
  assert.ok(doc.includes("私有 GitHub") && doc.includes("7 天") && doc.includes("SHA-256"));
  assert.doesNotMatch(doc,/中转.{0,8}1 小时|net_send_attachment|net_offers|net_projects|net_stage_file/);
 }
