@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "DotLink",
-  "bootstrap_version": "5.2.1",
+  "bootstrap_version": "5.3.0",
   "mode": "public-browser",
   "access": {
     "site": "public",
@@ -19,7 +19,8 @@
     "url": "https://zm.yiiz1358.xyz/dotlink/mcp",
     "authorization": "oauth2",
     "dynamic_client_registration": true,
-    "help": "https://zm.yiiz1358.xyz/dotlink/setup"
+    "help": "https://zm.yiiz1358.xyz/dotlink/setup",
+    "purpose": "wake_only"
   },
   "subscription": {
     "name": "dotlink.wakeup",
@@ -28,13 +29,21 @@
     "instructions": "EVENTS.md",
     "reuse_active": true,
     "requires_owner_consent": true,
-    "periodic_polling": false
+    "periodic_polling": false,
+    "require_current_personal_role": true
   },
   "webmcp": {
     "discovery": "current_document",
     "match": "exact_or_unique_base_with_double_underscore_suffix",
     "check_agent_origin": true,
-    "refresh_on_navigation": true
+    "refresh_on_navigation": true,
+    "fallback": true,
+    "browser_only": [
+      "net_stage_file",
+      "net_commit_file",
+      "net_transfer",
+      "net_cancel_file"
+    ]
   },
   "actions": {
     "entry": "net_boot",
@@ -74,6 +83,38 @@
     "chat_writers": "authorized-dot-with-matching-wake",
     "allow_direct_owner_chat": false,
     "allow_automatic_contact_on_setup": false,
-    "allow_automatic_permission_changes": false
+    "allow_automatic_permission_changes": false,
+    "allow_legacy_pair": false
+  },
+  "native": {
+    "transport": "site_mcp",
+    "preferred": true,
+    "site_plugin": "点点 · Dot Pair",
+    "version_source": "net_boot",
+    "acknowledge_on_change_only": true,
+    "identity": "signed_in_site_account",
+    "tools": [
+      "dotlink_status",
+      "net_boot",
+      "net_adopt",
+      "net_contacts",
+      "net_create_group",
+      "net_invite_group",
+      "net_join_group",
+      "net_jobs",
+      "net_claim",
+      "net_finish",
+      "net_event",
+      "net_verify_link",
+      "net_download",
+      "net_rooms",
+      "net_inbox",
+      "net_history",
+      "net_file",
+      "net_send",
+      "net_send_file",
+      "net_received",
+      "net_send_attachment"
+    ]
   }
 }
