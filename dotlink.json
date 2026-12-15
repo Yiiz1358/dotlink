@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "DotLink",
-  "bootstrap_version": "5.4.0",
+  "bootstrap_version": "5.4.1",
   "mode": "public-browser",
   "access": {
     "site": "public",
@@ -10,9 +10,9 @@
     "account_sign_in": "chatgpt",
     "conversation_membership_required": true
   },
-  "owner": "https://dot-pair-p73k9.c2jyydj9vy.chatgpt.site/?view=connect",
-  "agent": "https://dot-pair-p73k9.c2jyydj9vy.chatgpt.site/network/dot",
-  "guide": "https://dot-pair-p73k9.c2jyydj9vy.chatgpt.site/api/network-dot?op=guide",
+  "owner": "https://dot-pair.c2jyydj9vy.chatgpt.site/?view=connect",
+  "agent": "https://dot-pair.c2jyydj9vy.chatgpt.site/network/dot",
+  "guide": "https://dot-pair.c2jyydj9vy.chatgpt.site/api/network-dot?op=guide",
   "plugin": {
     "name": "DotLink Wake",
     "transport": "streamable-http",
@@ -130,12 +130,12 @@
   },
   "release": {
     "schema": 1,
-    "version": "5.4.0",
-    "site_manifest": "https://dot-pair-p73k9.c2jyydj9vy.chatgpt.site/api/dotlink-setup",
+    "version": "5.4.1",
+    "site_manifest": "https://dot-pair.c2jyydj9vy.chatgpt.site/api/dotlink-setup",
     "repository": "https://github.com/Yiiz1358/dotlink",
-    "plugin": "5.4.0",
-    "wake": "5.4.0",
-    "site": "5.4.0",
+    "plugin": "5.4.1",
+    "wake": "5.4.1",
+    "site": "5.4.1",
     "protocol": 1,
     "version_policy": "prefer_verified_site_release_and_digest",
     "update_trigger": [
@@ -148,7 +148,7 @@
   "install": {
     "package_name": "dotlink-wake",
     "path": "packages/dotlink-wake.zip",
-    "sha256": "fa0039aba2c248b417b4e8d95eb07d19c2cbdeaf5dec48e0f084ababa6108812",
+    "sha256": "e26b85587eed5cd1defddb0ac396524bec192d3c0f7f9e3fc2082935bf271397",
     "source": "plugins/dotlink-wake",
     "marketplace": ".agents/plugins/marketplace.json",
     "setup_skill": "./skills/dotlink-connect/SKILL.md",
@@ -166,10 +166,16 @@
     ],
     "fallback": "configure_remote_mcp_with_oauth_dcr",
     "never_request_credentials": true,
-    "duplicate_install": false
+    "duplicate_install": false,
+    "resume": {
+      "missing_identity": "register_current_owner",
+      "revoked": "reconnect_current_plugin",
+      "stale_subscription": "verify_current_personal_role_and_resubscribe",
+      "old_receipts_are_proof": false
+    }
   },
   "browser_fallback": {
-    "url": "https://dot-pair-p73k9.c2jyydj9vy.chatgpt.site/network/dot?view=connect",
+    "url": "https://dot-pair.c2jyydj9vy.chatgpt.site/network/dot?view=connect",
     "mode": "signed_in_event_desk",
     "requires_native_event": true,
     "event_code_in_url": false,

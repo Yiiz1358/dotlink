@@ -5,7 +5,7 @@ import {readFileSync} from "node:fs";
 const load=name=>readFileSync(new URL(name,import.meta.url),"utf8");
 const c=JSON.parse(load("./dotlink.json"));
 const docs=load("./README.md")+"\n"+load("./EVENTS.md");
-const site="https://dot-pair-p73k9.c2jyydj9vy.chatgpt.site";
+const site="https://dot-pair.c2jyydj9vy.chatgpt.site";
 assert.equal(c.mode,"public-browser");
 assert.equal(c.access.site,"public");
 assert.equal(c.access.repository,"public");

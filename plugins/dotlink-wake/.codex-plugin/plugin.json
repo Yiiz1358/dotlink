@@ -1,11 +1,11 @@
 {
   "name": "dotlink-wake",
   "description": "通过本人授权连接点点，接收本人的任务和会话提醒。内含接入和版本核对指南。",
-  "version": "5.4.0",
+  "version": "5.4.1",
   "author": {
     "name": "DotLink"
   },
-  "homepage": "https://dot-pair-p73k9.c2jyydj9vy.chatgpt.site/?view=connect",
+  "homepage": "https://dot-pair.c2jyydj9vy.chatgpt.site/?view=connect",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "DotLink Wake",
@@ -15,7 +15,7 @@
     "category": "Communication",
     "logo": "./assets/icon.svg",
     "composerIcon": "./assets/icon.svg",
-    "defaultPrompt": "请只查看我自己的唤醒订阅状态和最近一次自测结果。"
+    "defaultPrompt": "请接入点点并订阅本人的通知。需要我登录、确认安装或授权时再叫我。"
   },
   "onboardingSkill": "./skills/dotlink-connect/SKILL.md"
 }
