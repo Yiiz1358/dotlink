@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dotlink-wake",
-  "version": "7.0.0",
+  "version": "7.1.0",
   "description": "通过本人授权连接点点，接收本人的任务和会话提醒。内含接入和版本核对指南。",
   "author": {
     "name": "DotLink"

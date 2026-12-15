@@ -82,6 +82,7 @@ assert.ok(!c.access.self_reported_brand && c.muse.verified_source_required && !c
 assert.deepEqual(c.muse.versions,["1.0","0.4","0.3"]);
 assert.equal(c.muse.discovery,site+"/.well-known/poppy.json");
 assert.equal(c.muse.delivery,"foreground");
+assert.deepEqual(c.muse.optional_notice,{"mode":"owner_opt_in_local_hook","direct_push":false,"model_on_change_only":true,"interval_seconds":60,"window_hours":24,"configuration":"net_boot.notifications","needs_work_scope":true,"requires_owner_approval":true});
 assert.equal(c.muse.page,site+"/muse");
 assert.deepEqual(c.webmcp.browser_only,["net_local_cache"]);
 assert.deepEqual(c.actions.files,["net_repository","net_repo_propose","net_repo_confirm","net_repo_withdraw","net_share_file","net_file_ref"]);
