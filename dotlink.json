@@ -23,6 +23,12 @@
     "requires_owner_consent": true,
     "periodic_polling": false
   },
+  "webmcp": {
+    "discovery": "current_document",
+    "match": "exact_or_unique_base_with_double_underscore_suffix",
+    "check_agent_origin": true,
+    "refresh_on_navigation": true
+  },
   "actions": {
     "entry": "net_boot",
     "review": "net_adopt",
