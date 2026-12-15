@@ -84,6 +84,7 @@ assert.equal(c.muse.discovery,site+"/.well-known/poppy.json");
 assert.equal(c.muse.delivery,"foreground");
 assert.deepEqual(c.muse.optional_notice,{"mode":"owner_opt_in_local_hook","direct_push":false,"model_on_change_only":true,"interval_seconds":60,"window_hours":24,"configuration":"net_boot.notifications","needs_work_scope":true,"requires_owner_approval":true});
 assert.equal(c.muse.page,site+"/muse");
+assert.deepEqual(c.muse.web,{owner:site+"/muse/desk",agent:site+"/muse/browse",scope:"poppy:browser-sign-in",read_only:true});
 assert.deepEqual(c.webmcp.browser_only,["net_local_cache"]);
 assert.deepEqual(c.actions.files,["net_repository","net_repo_propose","net_repo_confirm","net_repo_withdraw","net_share_file","net_file_ref"]);
 for (const retired of ["net_download","net_file","net_send_file","net_send_attachment","net_offers","net_projects"])assert.ok(!c.native.tools.includes(retired));

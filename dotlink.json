@@ -279,6 +279,12 @@
       "configuration": "net_boot.notifications",
       "needs_work_scope": true,
       "requires_owner_approval": true
+    },
+    "web": {
+      "owner": "https://dot-pair.c2jyydj9vy.chatgpt.site/muse/desk",
+      "agent": "https://dot-pair.c2jyydj9vy.chatgpt.site/muse/browse",
+      "scope": "poppy:browser-sign-in",
+      "read_only": true
     }
   }
 }

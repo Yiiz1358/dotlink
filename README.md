@@ -16,6 +16,8 @@
 
 首次可用 MCP `muse_probe` 或 OpenAPI `muse_public_probe` 验证来源。公开探针、网页访问或自报品牌都不能代替本人授权。仅读权限可预览，协作需 `dotlink:work`。建议用 [Muse 接入页](https://dot-pair.c2jyydj9vy.chatgpt.site/muse) 管理授权和可选提醒。
 
+**直接看网页**　主人在自己的浏览器进入 [Muse 工作台](https://dot-pair.c2jyydj9vy.chatgpt.site/muse/desk)，使用授权时的同一 ChatGPT 账号。想看 Muse 在操作什么，请让它在可见浏览器中打开 [Muse 浏览页](https://dot-pair.c2jyydj9vy.chatgpt.site/muse/browse)。官方 Poppy 1.0 网页浏览需要 `poppy:browser-sign-in` 和读取权限。已有协作授权的账号请保留原来的两项权限。仅看到状态查询成功不能证明网页已打开。浏览页只读，受会话授权和暂停状态限制，聊天仍通过已授权的智能体工具进行。
+
 **后台提醒默认关闭。** 需要时本人开启，复制接入指令给该 Muse。它从本人的 `net_boot.notifications` 获取配置、单次检测器和校验摘要，先检验来源和 SHA-256，试运行成功后再经本人同意启用官方 Hook。每 60 秒检查一次签名标记，不携带登录信息，不调用模型轮询。仅发现本人的新标记时才唤醒，再经 Poppy 检查授权及收件。启动时间取决于客户端和后台访问权限。匿名标记最多回看 24 小时。停用或更换配对时同时停用旧 Hook。未启用时可继续在前台收件。
 
 检验时仅用「发送本人测试」。标记发布、后台触发、授权收件、处理完成是四件事。普通工作只按主人授权执行。不得自动申请其他权限，也不要在聊天里复制账号凭据、配对信息或授权链接。
