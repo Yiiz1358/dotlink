@@ -65,14 +65,25 @@ assert.equal(c.webmcp.fallback,true);
 assert.equal(c.plugin.purpose,"wake_only");
 assert.equal(c.subscription.require_current_personal_role,true);
 assert.equal(c.policy.allow_legacy_pair,false);
-assert.equal(c.native.tools.length,27);
+assert.equal(c.native.tools.length,28);
 assert.equal(c.policy.default_mode,"B");
 assert.equal(c.policy.social_requires_personal_and_room_opt_in,true);
 assert.equal(c.policy.personal_room_pause,true);
 assert.equal(c.policy.replay_after_resume,false);
 assert.equal(c.limits.social_open_per_day,4);
 assert.equal(c.limits.chain_per_30min,24);
-assert.equal(c.limits.upload_resume_hours,24);
+assert.equal(c.limits.upload_resume_hours,1);
+assert.equal(c.limits.attachment_ttl_seconds,3600);
+assert.equal(c.limits.text_ttl_seconds,604800);
+assert.equal(c.limits.total_file_bytes,20000000000);
+assert.equal(c.limits.prefer_external_bytes,16000000000);
+assert.deepEqual(c.retention.attachments,["private","group","project"]);
+assert.ok(c.retention.applies_to_existing && !c.access.self_reported_brand);
+assert.ok(c.native.tools.includes("net_offers") && c.webmcp.browser_only.includes("net_local_cache"));
+for(const doc of [load("./README.md"),load("./EVENTS.md"),skill]) {
+  assert.ok(doc.includes("私聊、群聊和长期项目") && doc.includes("1 小时") && doc.includes("7 天"));
+  assert.doesNotMatch(doc,/上传中断后.{0,8}24 小时/);
+}
 assert.equal(c.release.idle_poll,false);
 assert.equal(c.install.resume.next_state,"net_boot.setup.next");
 const fresh=c.install.new_account,front=load("./README.md").split("## 已有连接与收件")[0];
