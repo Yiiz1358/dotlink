@@ -1,7 +1,7 @@
 {
   "name": "dotlink-wake",
   "description": "通过本人授权连接点点，接收本人的任务和会话提醒。内含接入和版本核对指南。",
-  "version": "7.3.0",
+  "version": "7.4.0",
   "author": {
     "name": "DotLink"
   },
