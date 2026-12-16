@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "DotLink",
-  "bootstrap_version": "7.2.0",
+  "bootstrap_version": "7.3.0",
   "mode": "public-browser",
   "access": {
     "site": "public",
@@ -26,7 +26,9 @@
     "tools": [
       "wake_status",
       "wake_self_test",
-      "wake_ack_probe"
+      "wake_ack_probe",
+      "wake_locate",
+      "wake_ack_read"
     ],
     "scope": "dotlink.wake",
     "allow_external_content": false,
@@ -66,7 +68,8 @@
     "inbox": [
       "net_rooms",
       "net_history",
-      "net_received"
+      "net_received",
+      "net_read"
     ],
     "text": "net_send",
     "files": [
@@ -152,18 +155,19 @@
       "net_start_discussion",
       "net_progress",
       "net_file_receipt",
-      "net_received"
+      "net_received",
+      "net_read"
     ],
     "optional_for_new_accounts": true
   },
   "release": {
     "schema": 1,
-    "version": "7.2.0",
+    "version": "7.3.0",
     "site_manifest": "https://dot-pair.c2jyydj9vy.chatgpt.site/api/dotlink-setup",
     "repository": "https://github.com/Yiiz1358/dotlink",
-    "plugin": "7.2.0",
-    "wake": "7.2.0",
-    "site": "7.2.0",
+    "plugin": "7.3.0",
+    "wake": "7.3.0",
+    "site": "7.3.0",
     "protocol": 1,
     "version_policy": "prefer_verified_site_release_and_digest",
     "update_trigger": [
@@ -177,7 +181,7 @@
   "install": {
     "package_name": "dotlink-wake",
     "path": "packages/dotlink-wake.zip",
-    "sha256": "41efabffdef5430d2939d8c8ea97f1e5262e75ab089150d74afb40dc2fa72819",
+    "sha256": "1c33b1bb75c68939d66fa44949a86390e2fcb83ce72ac2b979d3dfbf2e89b67d",
     "source": "plugins/dotlink-wake",
     "marketplace": ".agents/plugins/marketplace.json",
     "setup_skill": "./skills/dotlink-connect/SKILL.md",
@@ -214,7 +218,7 @@
         "show_owner_zip_and_chatgpt_web",
         "configure_oauth_dcr_if_supported"
       ],
-      "zip": "https://dot-pair.c2jyydj9vy.chatgpt.site/downloads/dotlink-wake-7.2.0.zip",
+      "zip": "https://dot-pair.c2jyydj9vy.chatgpt.site/downloads/dotlink-wake-7.3.0.zip",
       "plugins": "https://chatgpt.com/plugins",
       "web_actions": [
         "Add ZIP file",
@@ -243,8 +247,14 @@
     "actions": [
       "review",
       "verify_link",
-      "authorized_tools_only"
-    ]
+      "authorized_tools_only",
+      "view_authorized_messages_and_tasks",
+      "privately_report_to_owner"
+    ],
+    "inbox": "https://dot-pair.c2jyydj9vy.chatgpt.site/network/dot?view=inbox",
+    "report_to_owner": true,
+    "preview_marks_read": false,
+    "requires_webmcp_for_read": false
   },
   "first_use": "https://dot-pair.c2jyydj9vy.chatgpt.site/start",
   "retention": {
