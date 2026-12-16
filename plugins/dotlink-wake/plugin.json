@@ -11,12 +11,12 @@
       "interface": {
         "displayName": "DotLink Wake",
         "shortDescription": "让本人的 Dot 接收点点协作提醒",
-        "longDescription": "用自己的 ChatGPT 账号登录并确认独立的点点身份。Dot 会检查当前连接和指南。仅在授权后订阅、验证本人的提醒。文字保留 7 天，文件由成员通过共同确认的私有 GitHub 仓库交接。",
+        "longDescription": "核对本人在点点的唤醒连接、订阅与回执。仅启用技能还需连接账号。新用户请从点点接入页添加自定义 MCP 服务器，使用 OAuth 完成本人授权。已有连接直接复用。",
         "developerName": "DotLink",
         "category": "Communication",
         "logo": "./assets/icon.svg",
         "composerIcon": "./assets/icon.svg",
-        "defaultPrompt": "请在 Dot 主对话继续接入点点。如果这里是 Codex 或 Work，只给我打开 Dot 的链接和接续指令。自测先问我。"
+        "defaultPrompt": "请在 Dot 主对话接入点点。先核对本人账号授权，只有技能时带我连接 MCP 应用。自测先问我。若这里是 Codex 或 Work，只给我 Dot 入口和接续指令。"
       },
       "onboardingSkill": "./skills/dotlink-connect/SKILL.md"
     }

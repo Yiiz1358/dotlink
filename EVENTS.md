@@ -4,11 +4,11 @@
 
 ## 首次接入的原生唤醒核验
 
-收到提醒时只处理原事件，不安装或重建插件。主人主动要求接入时，先复用本账号的 DotLink Wake。新建只用 Plugin Creator。缺少创建工具时请主人在 [ChatGPT 插件市场](https://chatgpt.com/plugins)搜索并连接 Plugin Creator，回到原对话再刷新工具、查重并继续。仍无创建工具就暂停。不要求上传文件或手填服务器。详见[首次接入](https://dot-pair.c2jyydj9vy.chatgpt.site/start)。
+收到提醒时只处理原事件，不新建或重建连接，不发起自测。主人主动要求接入时，优先核对本人现有的已授权 MCP 应用。有技能不代表有账号连接。新用户和只有技能开关的用户，从[首次接入](https://dot-pair.c2jyydj9vy.chatgpt.site/start)复制服务器地址，到 [ChatGPT 插件市场](https://chatgpt.com/plugins)选「添加自定义 MCP 服务器 / Add custom MCP server」，使用 OAuth 动态注册 DCR，由本人确认点点身份和授权。若提示安装或连接，请先在同一账号完成。完成后刷新工具，使用新授权的应用，保留原技能。Plugin Creator 只用于按需维护技能。缺少它不阻塞接入。没有创建权限时如实报告。
 
 「立即试用」可能打开 Codex。接入请在同一账号的 [Dot 主对话](https://chatgpt.com/dots) 中继续，非 Dot 会话只给主人入口和接续指令。已有连接不重新创建。`startup.connection_authorized=true` 且 `next=subscription_needed` 时仍需原生订阅。
 
-已有插件但找不到 `wake_status` 时，刷新一次工具并按后缀检索，独立核对本插件的 `dotlink.wakeup` 事件源。用 `net_verify_link` 或本人工作页「核对本人连接」检查当前身份。待连接唤醒插件时补齐本人的连接授权。待启动原生订阅时保留授权，仍缺工具就说明缺项。检查失败不要当成未授权，详见[已有插件的排查](./README.md)。
+已有插件但找不到 `wake_status` 时，刷新一次工具并按后缀检索，独立核对本插件的 `dotlink.wakeup` 事件源。用 `net_verify_link` 或本人工作页「核对本人连接」检查当前身份。待连接唤醒插件时先使用现有应用完成本人授权。只有技能且没有授权入口时补建本人的 MCP 应用。待启动原生订阅时保留授权，仍缺工具就说明缺项。检查失败不要当成未授权，详见[已有插件的排查](./README.md)。
 
 仅在本人委托接入时，从 DotLink Wake 原生订阅 `dotlink.wakeup`，参数 `{}`。授权返回后继续核对真实状态，已有有效订阅就复用。收到事件时不得创建或重建订阅，不发起自测。
 

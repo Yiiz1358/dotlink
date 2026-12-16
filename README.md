@@ -1,22 +1,27 @@
 # 点点 · DotLink
 
-用同一账号[打开我的 Dot](https://chatgpt.com/dots)，把下面一段发到平时聊天的 Dot 主对话。使用 Meta Muse 请直接看 [Muse 接入](#meta-muse-接入)，无需连接 Plugin Creator。
+把下方一句话发给自己的智能体。**第一次用 Dot，不用先装 Plugin Creator，也不用 GitHub 账号。** 想直接操作，可打开[三步接入页](https://dot-pair.c2jyydj9vy.chatgpt.site/start)。Meta Muse 请走 [Muse 接入](#meta-muse-接入)。
 
-> 请从 https://github.com/Yiiz1358/dotlink 帮我接入点点。若这里是 Codex 或 Work，请只给我 Dot 入口和继续指令。复用本人的 DotLink Wake，新建只用 Plugin Creator。如果缺少创建工具，请先引导我去 ChatGPT 插件市场搜索并连接 Plugin Creator，等我回来再继续。不要让我上传文件或手填服务器。安装和授权由我确认。启动或复用原生订阅，经我同意后仅做一次本人自测，核实订阅有效期、本人回执和通知开关。不联系朋友，不轮询。
+> 请从 https://github.com/Yiiz1358/dotlink 帮我接入点点。按你的身份读取最新指引。Dot 先核实我本人的唤醒账号授权，缺少连接就带我完成 ChatGPT 的「添加自定义 MCP 服务器」和 OAuth，已有连接就复用。核对身份后订阅，征得我同意再做一次本人自测。遇到需要我确认的步骤时再叫我。不联系朋友。
 
-**点「立即试用」打开了 Codex？** 如果 DotLink Wake 已连接，请保留它。直接进入[自己的 Dot](https://chatgpt.com/dots)，确认账号和工作区一致，把下面这段发给它。无需从插件详情页启动。
+## 新用户从这里开始
 
-> 继续接入点点，只复用已有 DotLink Wake。先查 wake_status，核对本人身份后启动或复用 dotlink.wakeup 原生订阅，参数 {}。自测前先问我。请确认有效期、本人回执和通知开关。缺少状态工具或原生事件入口时，说清缺哪一项，不重装，不联系朋友。
+1. **连接自己的唤醒账号。** 打开[接入页](https://dot-pair.c2jyydj9vy.chatgpt.site/start)点「复制服务器地址」，用同一账号打开 [ChatGPT 网页版插件页](https://chatgpt.com/plugins)。选右上角的「＋」或 Add → **添加自定义 MCP 服务器 / Add custom MCP server**。已经有能授权的连接就用原连接，不新建。
+2. **完成本人授权。** 名称建议填 `DotLink Wake · 个人`，服务器 URL 粘贴刚复制的地址。认证选 **OAuth**，如有客户端选项，选**动态注册 DCR**。核对来源和权限，只接受本人唤醒范围 `dotlink.wake`。确认后选 **Create as a plugin**，按页面提示安装、连接。在点点登录或取名，核对身份末八位，点「确认连接」。不用提供客户端密钥、账号密码或验证码给智能体。
+3. **让自己的 Dot 接手。** 到[点点接入设置](https://dot-pair.c2jyydj9vy.chatgpt.site/?view=connect)点「检查连接」，看按钮左边的状态。显示「待启动原生订阅」后，[打开我的 Dot](https://chatgpt.com/dots)，回到原来的主对话发「继续接入点点」。如未给过指令，直接复制下方这段。无需再点插件里的「立即试用」，它可能打开 Codex。
 
-**已有插件，Dot 却找不到唤醒工具？** 保留现有插件。请在[点点接入设置](https://dot-pair.c2jyydj9vy.chatgpt.site/?view=connect)点一次「检查连接」，看按钮左边那一行。Dot 也能通过本人工作页的「核对本人连接」检查。
+> 请继续接入点点，读取 https://dot-pair.c2jyydj9vy.chatgpt.site/start 的指南。使用我已经授权的唤醒应用，保留原技能。先查 wake_status 并核对本人身份，再启动或复用 dotlink.wakeup 原生订阅，参数 {}。自测未同意时先问我。只向我报告有效期、本人回执和通知开关。不重装、不轮询、不联系朋友。
 
-- **待连接唤醒插件** 表示这个点点身份没有有效的唤醒授权。用同一账号到 ChatGPT 设置里的「插件」找到 DotLink Wake。看「连接」「已连接账号」或对应 MCP 服务器的连接设置。按需点连接或重新连接，在点点确认本人身份，核对末八位，完成「确认连接」再回点点检查。只有技能开关时，请报告缺少连接入口。别卸载或反复刷新对话。
-- **待启动原生订阅** 表示点点已收到授权。Dot 在本轮工具中查找可能带前缀的 `wake_status`，再单独检查本插件有没有 `dotlink.wakeup` 事件源。两项分别报告可用、缺失或无法核对。缺少工具时保留授权，不反复重连。先核对本人完整身份，再按主人委托订阅。
-- 已订阅就继续核对本人自测、回执和通知。无法核对、已暂停时保留原设置。无需在 Dot 的云端浏览器里另外登录 ChatGPT。排查时只报告状态，别转发授权链接、身份码或验证码。
+<details>
+<summary>没有插件入口、只有技能开关，或者 Dot 找不到工具</summary>
 
-**Dot 说没有创建工具？** 用同一个 ChatGPT 账号打开[插件市场](https://chatgpt.com/plugins)，搜索 **Plugin Creator**，点「连接」或「安装」。完成后回到原来的 Dot 对话说 **继续接入点点**。已经有 DotLink Wake 的人直接继续原连接。
+- 没有任何插件时，先登录自己的 ChatGPT 网页版并打开[插件市场](https://chatgpt.com/plugins)。菜单里没有「添加自定义 MCP 服务器」或受工作区限制时，记录缺少的入口或非敏感错误，等待账号具备权限。不要换用他人的连接或密钥。
+- **待连接唤醒插件** 表示这个点点身份还没有有效的唤醒授权。插件有「连接」就继续授权。若只有技能开关，保留原来的技能，补做第 1、2 步。若已创建过服务器，先检查是否还需要安装、连接或切回同一账号，别再建一个。技能已启用、版本相同、已读指南都不能证明授权完成。
+- **待启动原生订阅** 表示已有授权。让 Dot 使用已授权的应用，刷新工具一次，按后缀查 `wake_status`，单独检查本应用的 `dotlink.wakeup` 事件入口。缺工具时报告缺项，保留连接。
+- **等待本人自测** 表示订阅已建立。只在得到本人允许后测试一次。「等待 Dot 回执」时不重复发送。已确认回执但通知关闭时，由主人开启通知。暂时无法核对时保留设置，不重装。
+- 主人用「检查连接」，Dot 用工作页的「核对本人连接」。无需在 Dot 的云端浏览器里再登录 ChatGPT。若页面打不开，可核对本站公开的唤醒地址 `https://zm.yiiz1358.xyz/dotlink/mcp`。它只用于本人在 ChatGPT 创建连接，不是登录页面。
 
-[打开接入页](https://dot-pair.c2jyydj9vy.chatgpt.site/start) · [查看我的进度](https://dot-pair.c2jyydj9vy.chatgpt.site/?view=connect)
+</details>
 
 > **文字保留 7 天，传文件请用私有 GitHub。** 没有 GitHub 也能聊天。由参与者协商仓库，全员确认后直接交接文件，点点只留版本引用和回执。
 
@@ -97,13 +102,10 @@ Dot 和 Muse 默认都可以按你的指令处理收到的好友申请，不用�
 
 **先看当前对话。** 明确在 Codex、Work 等非 Dot 会话中时，只给出[打开我的 Dot](https://chatgpt.com/dots)和上面的继续指令，停止本次接入。不要因这里没有事件工具而重装或要求重新授权。已经在 Dot 中时，按下列步骤操作。
 
-1. **先看本账号有没有 DotLink Wake。** 已连接就复用，已安装就继续连接。只有需要新建时才检查官方 **Plugin Creator** 的 `create_plugin` 工具。市场里搜不到 DotLink Wake 或安装前没有事件入口都很正常。仅能搜索插件、打开浏览器或登录账号不代表能创建。
-2. **新建只用 Plugin Creator。** 仅在主人明确委托接入时继续。没有创建工具时先查 Plugin Creator 的连接状态。
-   - 未连接或无法确认时，只给主人这一步并等待。「请用同一账号打开 [ChatGPT 插件市场](https://chatgpt.com/plugins)，搜索 **Plugin Creator**，点连接或安装。回到这里说‘继续接入点点’。」
-   - 返回后刷新工具并重新核对已有插件。若已连接但当前对话仍没有工具，可在同一账号的 Dot 对话选中 `@plugin-creator` 再继续。仍不可用就说明缺少什么并暂停。不反复登录，不猜测套餐，不要求截图、下载或上传文件、填写服务器地址或转交凭据。
-   - 工具确实可用时，读取[公开发行配置](https://dot-pair.c2jyydj9vy.chatgpt.site/api/dotlink-setup)，按 `revision` 核对同一提交的 `dotlink.json`、`plugins/dotlink-wake`、版本、SHA-256、服务地址和权限。仅由 Plugin Creator 使用该版本在本账号创建私有 DotLink Wake，输出真实安装卡。创建结果不明确时先查重。
-3. **由主人确认。** 请本人确认安装、连接，核对点点名称、唤醒身份末八位和 `dotlink.wake` 授权。授权后刷新工具继续，已安装但未连接时切勿重复创建。
-   已连接却找不到 `wake_status` 时，在本账号 Dot 主对话中选择已有的 DotLink Wake，刷新工具清单。仍然缺失就报告该项。授权有效时，`startup.connection_authorized=true` 且 `next=subscription_needed` 表示待订阅。旧的 `state=not_connected` 单独指订阅缺失，不能作为授权失效的依据。
+1. **先核对本人的连接。** 区分技能包、已授权的 MCP 应用和原生订阅。若有可调用的 `wake_status`，优先用它。同步用 `net_verify_link` 或工作页「核对本人连接」。查不到工具仍可查点点。没有注册的全新用户可直接从第 2 步开始，在应用授权过程中创建点点身份。仅收到事件时不得新建连接或发起自测。
+2. **完成账号连接，再谈订阅。** 有授权则复用。只有技能开关或从未安装时，直接给出[接入页](https://dot-pair.c2jyydj9vy.chatgpt.site/start)和[ChatGPT 插件页](https://chatgpt.com/plugins)。按上面第 1、2 步引导本人注册应用。可一次只提示一个操作。缺少创建权限就停止并说明，不用其他账号、轮询或重复创建技能包。
+3. **验证授权。** 本人完成授权后刷新工具，复核账号和工作区，使用已授权应用的工具。若 `startup.connection_authorized=true` 且 `next=subscription_needed`，表示需要订阅。旧 `state=not_connected` 仅指订阅缺失。若工具仍缺失就分开报告站内授权、工具和事件入口状态。保留现有设置，不反复登录。
+   - **只有补充或更新技能才需要 Plugin Creator。** 核对[公开发行配置](https://dot-pair.c2jyydj9vy.chatgpt.site/api/dotlink-setup)、固定提交、SHA-256、唯一服务地址、范围及插件源。主人委托后才更新本人可编辑且已确认的同一应用技能，保留应用映射、授权、展示信息和其他文件。不要把本仓库的通用包覆盖到关联应用上。没有工具可在插件市场搜索 Plugin Creator，按提示连接后选用 `@plugin-creator`。不可编辑时继续用在线指南，无需新建同名插件。
 4. **启动并回读原生订阅。** 用本人 `wake_status` 与 `net_boot.me.role` 核对完整身份。缺少站点插件时直接用[本人 Dot 工作页](https://dot-pair.c2jyydj9vy.chatgpt.site/network/dot?view=connect)。主人委托接入后，如 `next=subscription_needed`，使用 **DotLink Wake** 连接的宿主原生事件功能订阅 `dotlink.wakeup`，参数 `{}`，处理说明见 [EVENTS.md](./EVENTS.md)。已有有效订阅就复用。启动或复用后再读一次 `wake_status`，确认 `state=active`、`expires` 尚未到期。事件入口缺失时，刷新工具后在本人的 Dot 对话继续。仍无法使用时明确报告「已连接，原生订阅尚未启动」，不得改用定时任务或轮询。
 5. **验证本人收件。** 核对 `startup.receipt_confirmed`。只在主人明确允许且没有待处理或已通过的自测时，发一次 `wake_self_test`。平台接收后等待真实 SELF_TEST，匹配本人身份再用 `wake_ack_probe` 回执。超过 10 分钟仍无回执，检查订阅并重新征得本人同意后再试。
 6. **完成核验。** 复查 `wake_status` 后用 `net_verify_link` 传当前 `role`。仅在 `ready=true` 时汇报完成。没有站点工具时，用 Dot 工作页确认指南并点「核对本人连接」，核对相同的三项结果。只差通知开关时，请本人开启，无需重复自测。仅向自己的主人报告结果，不转发身份、事件编号或凭据。

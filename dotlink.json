@@ -196,23 +196,25 @@
   "install": {
     "package_name": "dotlink-wake",
     "path": "packages/dotlink-wake.zip",
-    "sha256": "8ad7bc72aa2e31c9c7b51ceaace0f030b9132d22a3e487d2dc408bb4a763d6c3",
+    "sha256": "eb40102968a56922ada1df0f6c6afd6405e4757d6f33e97a2184fa8b6d26e2a6",
     "source": "plugins/dotlink-wake",
     "marketplace": ".agents/plugins/marketplace.json",
     "setup_skill": "./skills/dotlink-connect/SKILL.md",
     "first_install": [
       "inspect_current_connections",
-      "reuse_or_reconnect_existing_plugin",
-      "require_connected_plugin_creator_for_new_plugin",
+      "reuse_or_reconnect_existing_app",
       "verify_site_manifest",
-      "verify_pinned_package",
-      "create_private_plugin_with_plugin_creator",
+      "verify_pinned_endpoint_and_scope",
+      "owner_create_custom_mcp_if_absent",
       "owner_install_and_authorize",
-      "run_setup",
+      "confirm_personal_grant",
+      "refresh_tools_on_authorized_app",
       "match_personal_identity",
       "subscribe_if_delegated",
+      "reread_active_subscription_and_expiry",
       "test_if_consented",
-      "verify_receipt"
+      "verify_receipt",
+      "verify_notifications_and_guide"
     ],
     "fallback": null,
     "never_request_credentials": true,
@@ -224,20 +226,22 @@
       "old_receipts_are_proof": false,
       "after_oauth": "inspect_existing_wake_status_and_continue_without_repeating_approval",
       "next_state": "net_boot.setup.next",
-      "wrong_host": "open_same_account_dot_chat_without_reinstall"
+      "wrong_host": "open_same_account_dot_chat_without_reinstall",
+      "skill_only": "keep_skill_and_register_own_mcp_app"
     },
     "new_account": {
       "page": "https://dot-pair.c2jyydj9vy.chatgpt.site/start",
       "directory_listing_required": false,
       "preinstall_event_required": false,
-      "missing_plugin": "check_plugin_creator",
+      "missing_plugin": "owner_add_custom_mcp_server",
       "routes": [
-        "plugin_creator"
+        "registered_mcp"
       ],
       "plugins": "https://chatgpt.com/plugins",
       "auth": "oauth_dcr",
       "owner_decides": true,
       "after_connect": [
+        "verify_personal_grant",
         "refresh_tools",
         "match_wake_status_to_current_role",
         "subscribe_or_reuse_native_event",
@@ -269,14 +273,12 @@
       "creator": {
         "name": "Plugin Creator",
         "marketplace": "https://chatgpt.com/plugins",
-        "tool": "create_plugin",
+        "tool": "update_plugin",
         "mention": "@plugin-creator",
-        "when_missing": "ask_owner_to_connect_plugin_creator_in_chatgpt_marketplace_then_pause",
-        "after_connection": "refresh_tools_recheck_existing_and_resume",
-        "if_still_unavailable": "ask_owner_to_enable_in_same_account_or_report_blocked_and_stop",
-        "reuse_existing": true,
+        "purpose": "optional_skill_maintenance_only",
+        "required": false,
+        "preserve_app_mapping": true,
         "manual_upload": false,
-        "manual_mcp": false,
         "request_screenshots": false
       },
       "dot_chat": {
@@ -290,11 +292,31 @@
         "missing_status_tool": {
           "check": "net_verify_link",
           "fallback": "signed_in_dot_workspace",
-          "unlinked": "connect_existing_account",
+          "unlinked": "connect_or_register_own_mcp_app",
           "authorized": "check_dot_tool_and_event_visibility",
           "unknown": "report_unverified",
           "recreate": false
         }
+      },
+      "connection": {
+        "method": "add_custom_mcp_server",
+        "entry": "https://chatgpt.com/plugins",
+        "url": "https://zm.yiiz1358.xyz/dotlink/mcp",
+        "name": "DotLink Wake · 个人",
+        "scope": "dotlink.wake",
+        "auth": "oauth_dcr",
+        "owner_approval": true,
+        "require_active_grant": true,
+        "account_required_before_subscription": true,
+        "skill_alone_is_authorization": false,
+        "no_plugin_required": true,
+        "keep_existing_skill": true,
+        "reuse_valid_app": true,
+        "existing_app_missing_scope": "reconnect_original_app",
+        "skill_only": "register_own_mcp_app",
+        "no_permission": "report_unavailable_and_stop",
+        "test_before_grant": false,
+        "static_credentials": false
       }
     },
     "archive_purpose": "plugin_creator_release_integrity_only"
