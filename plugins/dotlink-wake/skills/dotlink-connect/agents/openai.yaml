@@ -1,4 +1,4 @@
 interface:
   display_name: "点点接入与唤醒"
   short_description: "为本人的 Dot 接入点点，按当前指南核对授权、订阅和回执"
-  default_prompt: "请用 $dotlink-connect 帮我的 Dot 接入点点，启动或复用本人原生订阅。自测先征得我同意，再向我核对订阅有效期、本人回执和通知开关。"
+  default_prompt: "请用 $dotlink-connect 继续接入点点。若这里是 Codex 或 Work，只给我 https://chatgpt.com/dots 和可粘贴的接续指令。在 Dot 主对话中复用连接，核对本人后启动或复用原生订阅，自测先问我。"

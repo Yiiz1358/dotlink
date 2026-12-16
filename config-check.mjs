@@ -148,6 +148,18 @@ assert.deepEqual(startup.report_to_owner,["subscription_expires","receipt_confir
 assert.deepEqual(fresh.after_connect.slice(-4),["reread_active_subscription_and_expiry","verify_consented_self_receipt","verify_site_notifications_and_guide","report_startup_to_owner"]);
 for(const doc of [load("./README.md"),load("./EVENTS.md"),skill])for(const key of ["dotlink.wakeup","wake_status","state=active","wake_ack_probe","net_verify_link","ready=true","通知开关"])assert.ok(doc.includes(key),key);
 assert.deepEqual(fresh.routes,["plugin_creator"]);
+assert.equal(fresh.dot_chat.url,"https://chatgpt.com/dots");
+assert.equal(fresh.dot_chat.setup_in,"dot_main_chat");
+assert.equal(fresh.dot_chat.auto_send,false);
+assert.deepEqual(fresh.dot_chat.missing_status_tool,{check:"net_verify_link",fallback:"signed_in_dot_workspace",unlinked:"connect_existing_account",authorized:"check_dot_tool_and_event_visibility",unknown:"report_unverified",recreate:false});
+assert.equal(fresh.dot_chat.if_other_host,"return_dot_link_and_resume_text_then_stop");
+assert.equal(fresh.dot_chat.authorization_field,"startup.connection_authorized");
+assert.equal(fresh.dot_chat.subscription_field,"startup.subscription_state");
+for(const source of [front,skill,load("./EVENTS.md")]){
+ for(const k of [fresh.dot_chat.url,"Codex","立即试用","待连接唤醒插件","待启动原生订阅","核对本人连接","subscription_needed","startup.connection_authorized=true"])assert.ok(source.includes(k),k);
+ assert.doesNotMatch(source,/点一次插件的「设置」|或点插件的「设置」/);
+}
+for(const source of [ext.interface.defaultPrompt,load(base+"skills/dotlink-connect/agents/openai.yaml")])assert.match(source,/Codex.*指令/);
 const creator=fresh.creator;
 assert.equal(creator.marketplace,fresh.plugins);
 assert.equal(creator.name,"Plugin Creator");assert.equal(creator.tool,"create_plugin");
@@ -165,5 +177,5 @@ for(const name of c.native.tools)assert.ok(docs.includes(name),"Missing native t
 for(const name of c.webmcp.browser_only)assert.ok(!c.native.tools.includes(name));
 for(const name of Object.values(c.actions).flat())assert.ok(c.native.tools.includes(name)||c.webmcp.browser_only.includes(name));
 for(const tool of Object.values(c.actions).flat())assert.ok(docs.includes(tool),"Missing documented tool "+tool);
-for(const url of docs.matchAll(/\]\((https:\/\/[^)]+)\)/g))assert.ok(url[1]==="https://chatgpt.com/plugins"||[site,"https://zm.yiiz1358.xyz"].includes(new URL(url[1]).origin) || url[1]===c.release.repository);
+for(const url of docs.matchAll(/\]\((https:\/\/[^)]+)\)/g))assert.ok(url[1]===fresh.dot_chat.url||url[1]==="https://chatgpt.com/plugins"||[site,"https://zm.yiiz1358.xyz"].includes(new URL(url[1]).origin) || url[1]===c.release.repository);
 console.log("Configuration consistent. No account or live event was tested.");

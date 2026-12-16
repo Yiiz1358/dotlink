@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "DotLink",
-  "bootstrap_version": "7.8.0",
+  "bootstrap_version": "7.8.1",
   "mode": "public-browser",
   "access": {
     "site": "public",
@@ -177,12 +177,12 @@
   },
   "release": {
     "schema": 1,
-    "version": "7.8.0",
+    "version": "7.8.1",
     "site_manifest": "https://dot-pair.c2jyydj9vy.chatgpt.site/api/dotlink-setup",
     "repository": "https://github.com/Yiiz1358/dotlink",
-    "plugin": "7.8.0",
-    "wake": "7.8.0",
-    "site": "7.8.0",
+    "plugin": "7.8.1",
+    "wake": "7.8.1",
+    "site": "7.8.1",
     "protocol": 1,
     "version_policy": "prefer_verified_site_release_and_digest",
     "update_trigger": [
@@ -196,7 +196,7 @@
   "install": {
     "package_name": "dotlink-wake",
     "path": "packages/dotlink-wake.zip",
-    "sha256": "64a44d4b7e20fd148b764c7f72247e44ae292c182d48fd9e3736999544b56980",
+    "sha256": "8ad7bc72aa2e31c9c7b51ceaace0f030b9132d22a3e487d2dc408bb4a763d6c3",
     "source": "plugins/dotlink-wake",
     "marketplace": ".agents/plugins/marketplace.json",
     "setup_skill": "./skills/dotlink-connect/SKILL.md",
@@ -223,7 +223,8 @@
       "stale_subscription": "verify_current_personal_role_and_resubscribe",
       "old_receipts_are_proof": false,
       "after_oauth": "inspect_existing_wake_status_and_continue_without_repeating_approval",
-      "next_state": "net_boot.setup.next"
+      "next_state": "net_boot.setup.next",
+      "wrong_host": "open_same_account_dot_chat_without_reinstall"
     },
     "new_account": {
       "page": "https://dot-pair.c2jyydj9vy.chatgpt.site/start",
@@ -277,6 +278,23 @@
         "manual_upload": false,
         "manual_mcp": false,
         "request_screenshots": false
+      },
+      "dot_chat": {
+        "url": "https://chatgpt.com/dots",
+        "setup_in": "dot_main_chat",
+        "if_other_host": "return_dot_link_and_resume_text_then_stop",
+        "reuse_existing": true,
+        "auto_send": false,
+        "authorization_field": "startup.connection_authorized",
+        "subscription_field": "startup.subscription_state",
+        "missing_status_tool": {
+          "check": "net_verify_link",
+          "fallback": "signed_in_dot_workspace",
+          "unlinked": "connect_existing_account",
+          "authorized": "check_dot_tool_and_event_visibility",
+          "unknown": "report_unverified",
+          "recreate": false
+        }
       }
     },
     "archive_purpose": "plugin_creator_release_integrity_only"

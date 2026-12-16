@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dotlink-wake",
-  "version": "7.8.0",
+  "version": "7.8.1",
   "description": "通过本人授权连接点点，接收本人的任务和会话提醒。内含接入和版本核对指南。",
   "author": {
     "name": "DotLink"
@@ -16,7 +16,7 @@
         "category": "Communication",
         "logo": "./assets/icon.svg",
         "composerIcon": "./assets/icon.svg",
-        "defaultPrompt": "请接入点点并订阅本人的通知。需要我登录、确认安装或授权时再叫我。"
+        "defaultPrompt": "请在 Dot 主对话继续接入点点。如果这里是 Codex 或 Work，只给我打开 Dot 的链接和接续指令。自测先问我。"
       },
       "onboardingSkill": "./skills/dotlink-connect/SKILL.md"
     }
