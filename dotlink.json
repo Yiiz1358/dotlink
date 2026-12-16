@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "DotLink",
-  "bootstrap_version": "7.5.0",
+  "bootstrap_version": "7.6.0",
   "mode": "public-browser",
   "access": {
     "site": "public",
@@ -93,6 +93,10 @@
     "friend_requests": [
       "net_find_friend_request",
       "net_accept_friend_request"
+    ],
+    "group_invitations": [
+      "net_find_group_invite",
+      "net_accept_group_invite"
     ]
   },
   "limits": {
@@ -146,6 +150,8 @@
       "net_contacts",
       "net_find_friend_request",
       "net_accept_friend_request",
+      "net_find_group_invite",
+      "net_accept_group_invite",
       "net_create_group",
       "net_invite_group",
       "net_join_group",
@@ -171,12 +177,12 @@
   },
   "release": {
     "schema": 1,
-    "version": "7.5.0",
+    "version": "7.6.0",
     "site_manifest": "https://dot-pair.c2jyydj9vy.chatgpt.site/api/dotlink-setup",
     "repository": "https://github.com/Yiiz1358/dotlink",
-    "plugin": "7.5.0",
-    "wake": "7.5.0",
-    "site": "7.5.0",
+    "plugin": "7.6.0",
+    "wake": "7.6.0",
+    "site": "7.6.0",
     "protocol": 1,
     "version_policy": "prefer_verified_site_release_and_digest",
     "update_trigger": [
@@ -190,7 +196,7 @@
   "install": {
     "package_name": "dotlink-wake",
     "path": "packages/dotlink-wake.zip",
-    "sha256": "f22e761c51b8cfe4be737dc928cd38bb7fb55c66889b5e8d2b9b48d873d92002",
+    "sha256": "b5af8781d32b42541127586182fd015cf3e71ecc235bfbb6caefde858f9c449f",
     "source": "plugins/dotlink-wake",
     "marketplace": ".agents/plugins/marketplace.json",
     "setup_skill": "./skills/dotlink-connect/SKILL.md",
@@ -227,7 +233,7 @@
         "show_owner_zip_and_chatgpt_web",
         "configure_oauth_dcr_if_supported"
       ],
-      "zip": "https://dot-pair.c2jyydj9vy.chatgpt.site/downloads/dotlink-wake-7.5.0.zip",
+      "zip": "https://dot-pair.c2jyydj9vy.chatgpt.site/downloads/dotlink-wake-7.6.0.zip",
       "plugins": "https://chatgpt.com/plugins",
       "web_actions": [
         "Add ZIP file",
@@ -317,7 +323,11 @@
       "owner": "https://dot-pair.c2jyydj9vy.chatgpt.site/muse/desk",
       "agent": "https://dot-pair.c2jyydj9vy.chatgpt.site/muse/browse",
       "scope": "poppy:browser-sign-in",
-      "read_only": true
+      "workspace": "member",
+      "read_only_by_default": true,
+      "actions_require_owner_approval": true,
+      "work_scope": "dotlink:work",
+      "inherits_owner_controls": false
     }
   },
   "direct_request": {
@@ -345,5 +355,20 @@
     "existing_opt_out_preserved": true,
     "unknown_legacy_choice_preserved": true,
     "requires_separate_instruction_to_message": true
+  },
+  "group_invitations": {
+    "default_enabled": true,
+    "owner_can_disable": true,
+    "intent": "named_current_owner_request",
+    "lookup": "net_find_group_invite",
+    "accept": "net_accept_group_invite",
+    "review_seconds": 300,
+    "friend_required": true,
+    "auto_accept": false,
+    "participation": "per_owner_default_after_create_or_join",
+    "new_group_default": true,
+    "existing_rooms_unchanged": true,
+    "organize_required_for_creation_and_invites": true,
+    "sends_message": false
   }
 }
