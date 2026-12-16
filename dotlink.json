@@ -285,6 +285,18 @@
     "delivery": "foreground",
     "verified_source_required": true,
     "periodic_polling": false,
+    "onboarding": {
+      "settings": "https://dot-pair.c2jyydj9vy.chatgpt.site/muse/desk?view=connect",
+      "instructions": "net_boot.notifications.instructions",
+      "adapter": "net_boot.notifications.adapter",
+      "prompt": "net_boot.notifications.prompt",
+      "script_timeout_seconds": 20,
+      "inbox_preview": "net_inbox",
+      "open_deliveries": "muse_inbox",
+      "self_test_window_seconds": 600,
+      "hook_report_parameter": "from_hook",
+      "owner_initiated_test": true
+    },
     "optional_notice": {
       "mode": "owner_opt_in_local_hook",
       "direct_push": false,
