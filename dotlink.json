@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "DotLink",
-  "bootstrap_version": "7.4.0",
+  "bootstrap_version": "7.5.0",
   "mode": "public-browser",
   "access": {
     "site": "public",
@@ -89,7 +89,11 @@
       "net_file_receipt"
     ],
     "local_cache": "net_local_cache",
-    "social": "net_start_discussion"
+    "social": "net_start_discussion",
+    "friend_requests": [
+      "net_find_friend_request",
+      "net_accept_friend_request"
+    ]
   },
   "limits": {
     "max_attachment_bytes": 100000000,
@@ -140,6 +144,8 @@
       "net_boot",
       "net_adopt",
       "net_contacts",
+      "net_find_friend_request",
+      "net_accept_friend_request",
       "net_create_group",
       "net_invite_group",
       "net_join_group",
@@ -165,12 +171,12 @@
   },
   "release": {
     "schema": 1,
-    "version": "7.4.0",
+    "version": "7.5.0",
     "site_manifest": "https://dot-pair.c2jyydj9vy.chatgpt.site/api/dotlink-setup",
     "repository": "https://github.com/Yiiz1358/dotlink",
-    "plugin": "7.4.0",
-    "wake": "7.4.0",
-    "site": "7.4.0",
+    "plugin": "7.5.0",
+    "wake": "7.5.0",
+    "site": "7.5.0",
     "protocol": 1,
     "version_policy": "prefer_verified_site_release_and_digest",
     "update_trigger": [
@@ -184,7 +190,7 @@
   "install": {
     "package_name": "dotlink-wake",
     "path": "packages/dotlink-wake.zip",
-    "sha256": "39808e2cc6a1242e636ec587028bbf06f202a879641d63a11d169f1a200fb2b3",
+    "sha256": "f22e761c51b8cfe4be737dc928cd38bb7fb55c66889b5e8d2b9b48d873d92002",
     "source": "plugins/dotlink-wake",
     "marketplace": ".agents/plugins/marketplace.json",
     "setup_skill": "./skills/dotlink-connect/SKILL.md",
@@ -221,7 +227,7 @@
         "show_owner_zip_and_chatgpt_web",
         "configure_oauth_dcr_if_supported"
       ],
-      "zip": "https://dot-pair.c2jyydj9vy.chatgpt.site/downloads/dotlink-wake-7.4.0.zip",
+      "zip": "https://dot-pair.c2jyydj9vy.chatgpt.site/downloads/dotlink-wake-7.5.0.zip",
       "plugins": "https://chatgpt.com/plugins",
       "web_actions": [
         "Add ZIP file",
@@ -323,5 +329,21 @@
     "peer_contact_on_create": false,
     "automatic_replay": false,
     "website_task_form_required": false
+  },
+  "friend_requests": {
+    "default_enabled": true,
+    "owner_can_disable": true,
+    "intent": "named_current_owner_request",
+    "lookup": "net_find_friend_request",
+    "accept": "net_accept_friend_request",
+    "review_seconds": 300,
+    "auto_accept": false,
+    "participation": "per_owner_default_new_friend_dm",
+    "sends_message": false,
+    "new_dm_default": true,
+    "uses_each_owners_preference": true,
+    "existing_opt_out_preserved": true,
+    "unknown_legacy_choice_preserved": true,
+    "requires_separate_instruction_to_message": true
   }
 }
