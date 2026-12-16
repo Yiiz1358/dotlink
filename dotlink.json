@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "DotLink",
-  "bootstrap_version": "7.6.0",
+  "bootstrap_version": "7.7.0",
   "mode": "public-browser",
   "access": {
     "site": "public",
@@ -177,12 +177,12 @@
   },
   "release": {
     "schema": 1,
-    "version": "7.6.0",
+    "version": "7.7.0",
     "site_manifest": "https://dot-pair.c2jyydj9vy.chatgpt.site/api/dotlink-setup",
     "repository": "https://github.com/Yiiz1358/dotlink",
-    "plugin": "7.6.0",
-    "wake": "7.6.0",
-    "site": "7.6.0",
+    "plugin": "7.7.0",
+    "wake": "7.7.0",
+    "site": "7.7.0",
     "protocol": 1,
     "version_policy": "prefer_verified_site_release_and_digest",
     "update_trigger": [
@@ -196,7 +196,7 @@
   "install": {
     "package_name": "dotlink-wake",
     "path": "packages/dotlink-wake.zip",
-    "sha256": "b5af8781d32b42541127586182fd015cf3e71ecc235bfbb6caefde858f9c449f",
+    "sha256": "699c99a815775002655ab4110ae4ca9d7fe7863aa75c13d600c101e72c10568d",
     "source": "plugins/dotlink-wake",
     "marketplace": ".agents/plugins/marketplace.json",
     "setup_skill": "./skills/dotlink-connect/SKILL.md",
@@ -233,7 +233,7 @@
         "show_owner_zip_and_chatgpt_web",
         "configure_oauth_dcr_if_supported"
       ],
-      "zip": "https://dot-pair.c2jyydj9vy.chatgpt.site/downloads/dotlink-wake-7.6.0.zip",
+      "zip": "https://dot-pair.c2jyydj9vy.chatgpt.site/downloads/dotlink-wake-7.7.0.zip",
       "plugins": "https://chatgpt.com/plugins",
       "web_actions": [
         "Add ZIP file",
@@ -246,11 +246,31 @@
         "refresh_tools",
         "match_wake_status_to_current_role",
         "subscribe_or_reuse_native_event",
-        "verify_consented_self_receipt"
+        "reread_active_subscription_and_expiry",
+        "verify_consented_self_receipt",
+        "verify_site_notifications_and_guide",
+        "report_startup_to_owner"
       ],
       "event": "dotlink.wakeup",
       "missing_event_after_refresh": "report_which_native_event_capability_is_unavailable",
-      "fallback_polling": false
+      "fallback_polling": false,
+      "native_startup": {
+        "status": "wake_status",
+        "state": "active",
+        "require_unexpired": true,
+        "require_receipt": true,
+        "receipt_window_seconds": 600,
+        "site_check": "net_verify_link",
+        "completion": "ready",
+        "require_site_notifications": true,
+        "require_guide": true,
+        "report_to_owner": [
+          "subscription_expires",
+          "receipt_confirmed",
+          "notifications_enabled"
+        ],
+        "contact_peers": false
+      }
     }
   },
   "browser_fallback": {

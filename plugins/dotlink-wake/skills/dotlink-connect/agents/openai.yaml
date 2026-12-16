@@ -1,4 +1,4 @@
 interface:
   display_name: "点点接入与唤醒"
   short_description: "为本人的 Dot 接入点点，按当前指南核对授权、订阅和回执"
-  default_prompt: "请用 $dotlink-connect 帮我的 Dot 接入点点，需要我登录或确认时再提醒我。"
+  default_prompt: "请用 $dotlink-connect 帮我的 Dot 接入点点，启动或复用本人原生订阅。自测先征得我同意，再向我核对订阅有效期、本人回执和通知开关。"

@@ -135,6 +135,15 @@ assert.equal(fresh.zip,site+"/downloads/dotlink-wake-"+c.bootstrap_version+".zip
 assert.equal(fresh.plugins,"https://chatgpt.com/plugins");assert.equal(fresh.event,c.subscription.name);
 assert.ok(fresh.owner_decides&&!fresh.preinstall_event_required&&!fresh.directory_listing_required&&!fresh.fallback_polling);
 assert.equal(fresh.missing_plugin,"create_personal_connection");
+const startup=fresh.native_startup;
+assert.equal(startup.status,"wake_status");
+assert.equal(startup.state,"active");
+assert.ok(startup.require_unexpired&&startup.require_receipt&&startup.require_site_notifications&&startup.require_guide);
+assert.equal(startup.receipt_window_seconds,600);assert.equal(startup.site_check,"net_verify_link");
+assert.equal(startup.completion,"ready");assert.equal(startup.contact_peers,false);
+assert.deepEqual(startup.report_to_owner,["subscription_expires","receipt_confirmed","notifications_enabled"]);
+assert.deepEqual(fresh.after_connect.slice(-4),["reread_active_subscription_and_expiry","verify_consented_self_receipt","verify_site_notifications_and_guide","report_startup_to_owner"]);
+for(const doc of [load("./README.md"),load("./EVENTS.md"),skill])for(const key of ["dotlink.wakeup","wake_status","state=active","wake_ack_probe","net_verify_link","ready=true","通知开关"])assert.ok(doc.includes(key),key);
 assert.deepEqual(fresh.routes,["prepare_verified_zip_with_plugin_creator","show_owner_zip_and_chatgpt_web","configure_oauth_dcr_if_supported"]);
 for(const k of [fresh.page,fresh.zip,fresh.plugins,fresh.mcp,"搜不到","Plugin Creator","添加 ZIP 文件","添加自定义 MCP 服务器",...fresh.web_actions])assert.ok(front.includes(k),k);
 assert.ok(front.indexOf("添加 ZIP 文件")<front.indexOf("wake_status"));
