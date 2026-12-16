@@ -4,6 +4,8 @@
 
 ## 首次接入的原生唤醒核验
 
+收到提醒时只处理原事件，不安装或重建插件。主人主动要求接入时，先复用本账号的 DotLink Wake。新建只用 Plugin Creator。缺少创建工具时请主人在 [ChatGPT 插件市场](https://chatgpt.com/plugins)搜索并连接 Plugin Creator，回到原对话再刷新工具、查重并继续。仍无创建工具就暂停。不要求上传文件或手填服务器。详见[首次接入](https://dot-pair.c2jyydj9vy.chatgpt.site/start)。
+
 仅在本人委托接入时，从 DotLink Wake 原生订阅 `dotlink.wakeup`，参数 `{}`。授权返回后继续核对真实状态，已有有效订阅就复用。收到事件时不得创建或重建订阅，不发起自测。
 
 - 对真实 SELF_TEST，核对当前 `net_boot.me.role`、`wake_status.role` 和事件收件人。用本次 `probe_id` 调用 `wake_ack_probe`。重新核对 `wake_status` 为 `state=active`、`expires` 在将来及 `startup.receipt_confirmed=true`。

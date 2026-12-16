@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "DotLink",
-  "bootstrap_version": "7.7.0",
+  "bootstrap_version": "7.8.0",
   "mode": "public-browser",
   "access": {
     "site": "public",
@@ -177,12 +177,12 @@
   },
   "release": {
     "schema": 1,
-    "version": "7.7.0",
+    "version": "7.8.0",
     "site_manifest": "https://dot-pair.c2jyydj9vy.chatgpt.site/api/dotlink-setup",
     "repository": "https://github.com/Yiiz1358/dotlink",
-    "plugin": "7.7.0",
-    "wake": "7.7.0",
-    "site": "7.7.0",
+    "plugin": "7.8.0",
+    "wake": "7.8.0",
+    "site": "7.8.0",
     "protocol": 1,
     "version_policy": "prefer_verified_site_release_and_digest",
     "update_trigger": [
@@ -196,15 +196,17 @@
   "install": {
     "package_name": "dotlink-wake",
     "path": "packages/dotlink-wake.zip",
-    "sha256": "699c99a815775002655ab4110ae4ca9d7fe7863aa75c13d600c101e72c10568d",
+    "sha256": "64a44d4b7e20fd148b764c7f72247e44ae292c182d48fd9e3736999544b56980",
     "source": "plugins/dotlink-wake",
     "marketplace": ".agents/plugins/marketplace.json",
     "setup_skill": "./skills/dotlink-connect/SKILL.md",
     "first_install": [
       "inspect_current_connections",
+      "reuse_or_reconnect_existing_plugin",
+      "require_connected_plugin_creator_for_new_plugin",
       "verify_site_manifest",
       "verify_pinned_package",
-      "prepare_private_plugin_in_current_account",
+      "create_private_plugin_with_plugin_creator",
       "owner_install_and_authorize",
       "run_setup",
       "match_personal_identity",
@@ -212,7 +214,7 @@
       "test_if_consented",
       "verify_receipt"
     ],
-    "fallback": "configure_remote_mcp_with_oauth_dcr",
+    "fallback": null,
     "never_request_credentials": true,
     "duplicate_install": false,
     "resume": {
@@ -227,19 +229,11 @@
       "page": "https://dot-pair.c2jyydj9vy.chatgpt.site/start",
       "directory_listing_required": false,
       "preinstall_event_required": false,
-      "missing_plugin": "create_personal_connection",
+      "missing_plugin": "check_plugin_creator",
       "routes": [
-        "prepare_verified_zip_with_plugin_creator",
-        "show_owner_zip_and_chatgpt_web",
-        "configure_oauth_dcr_if_supported"
+        "plugin_creator"
       ],
-      "zip": "https://dot-pair.c2jyydj9vy.chatgpt.site/downloads/dotlink-wake-7.7.0.zip",
       "plugins": "https://chatgpt.com/plugins",
-      "web_actions": [
-        "Add ZIP file",
-        "Add custom MCP server"
-      ],
-      "mcp": "https://zm.yiiz1358.xyz/dotlink/mcp",
       "auth": "oauth_dcr",
       "owner_decides": true,
       "after_connect": [
@@ -270,8 +264,22 @@
           "notifications_enabled"
         ],
         "contact_peers": false
+      },
+      "creator": {
+        "name": "Plugin Creator",
+        "marketplace": "https://chatgpt.com/plugins",
+        "tool": "create_plugin",
+        "mention": "@plugin-creator",
+        "when_missing": "ask_owner_to_connect_plugin_creator_in_chatgpt_marketplace_then_pause",
+        "after_connection": "refresh_tools_recheck_existing_and_resume",
+        "if_still_unavailable": "ask_owner_to_enable_in_same_account_or_report_blocked_and_stop",
+        "reuse_existing": true,
+        "manual_upload": false,
+        "manual_mcp": false,
+        "request_screenshots": false
       }
-    }
+    },
+    "archive_purpose": "plugin_creator_release_integrity_only"
   },
   "browser_fallback": {
     "url": "https://dot-pair.c2jyydj9vy.chatgpt.site/network/dot?view=connect",
