@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "DotLink",
-  "bootstrap_version": "7.8.1",
+  "bootstrap_version": "7.9.0",
   "mode": "public-browser",
   "access": {
     "site": "public",
@@ -173,16 +173,21 @@
       "net_received",
       "net_read"
     ],
-    "optional_for_new_accounts": true
+    "optional_for_new_accounts": false,
+    "personal_transport": "dot_pair_mcp",
+    "personal_setup": "install.new_account.dot_pair",
+    "reuse_if_available": true,
+    "applies_to": "dot_messaging_only",
+    "owner_plugin_required": false
   },
   "release": {
     "schema": 1,
-    "version": "7.8.1",
+    "version": "7.9.0",
     "site_manifest": "https://dot-pair.c2jyydj9vy.chatgpt.site/api/dotlink-setup",
     "repository": "https://github.com/Yiiz1358/dotlink",
     "plugin": "7.8.1",
     "wake": "7.8.1",
-    "site": "7.8.1",
+    "site": "7.9.0",
     "protocol": 1,
     "version_policy": "prefer_verified_site_release_and_digest",
     "update_trigger": [
@@ -214,7 +219,11 @@
       "reread_active_subscription_and_expiry",
       "test_if_consented",
       "verify_receipt",
-      "verify_notifications_and_guide"
+      "verify_notifications_and_guide",
+      "reuse_or_connect_own_dot_pair",
+      "match_pair_and_wake_identity",
+      "verify_rooms_task_and_send_without_delivery",
+      "report_pair_separately"
     ],
     "fallback": null,
     "never_request_credentials": true,
@@ -227,7 +236,10 @@
       "after_oauth": "inspect_existing_wake_status_and_continue_without_repeating_approval",
       "next_state": "net_boot.setup.next",
       "wrong_host": "open_same_account_dot_chat_without_reinstall",
-      "skill_only": "keep_skill_and_register_own_mcp_app"
+      "skill_only": "keep_skill_and_register_own_mcp_app",
+      "wake_only": "keep_wake_connect_own_dot_pair",
+      "pair_not_checked": "check_only_no_contact_no_task",
+      "already_working_pair": "inspect_tools_no_reinstall"
     },
     "new_account": {
       "page": "https://dot-pair.c2jyydj9vy.chatgpt.site/start",
@@ -248,7 +260,11 @@
         "reread_active_subscription_and_expiry",
         "verify_consented_self_receipt",
         "verify_site_notifications_and_guide",
-        "report_startup_to_owner"
+        "report_startup_to_owner",
+        "reuse_or_connect_own_dot_pair",
+        "match_pair_and_wake_identity",
+        "verify_rooms_task_and_send_without_delivery",
+        "report_pair_separately"
       ],
       "event": "dotlink.wakeup",
       "missing_event_after_refresh": "report_which_native_event_capability_is_unavailable",
@@ -317,6 +333,37 @@
         "no_permission": "report_unavailable_and_stop",
         "test_before_grant": false,
         "static_credentials": false
+      },
+      "dot_pair": {
+        "name": "Dot Pair · 个人",
+        "url": "https://dot-pair.c2jyydj9vy.chatgpt.site/api/dot-pair/mcp",
+        "page": "https://dot-pair.c2jyydj9vy.chatgpt.site/dot-pair",
+        "scope": "dotlink.pair",
+        "transport": "streamable-http",
+        "auth": "oauth_dcr",
+        "method": "add_custom_mcp_server",
+        "requires_owner_approval": true,
+        "requires_own_dot": true,
+        "requires_wake_first": true,
+        "keep_existing_wake": true,
+        "reuse_existing_pair": true,
+        "no_private_plugin_sharing": true,
+        "personal_connection": true,
+        "check": {
+          "identity": "net_boot",
+          "same_as": "wake_status.role",
+          "rooms": "net_rooms",
+          "task": "net_start_task",
+          "send": "net_send",
+          "args": {
+            "check_only": true
+          },
+          "requires_declared_check_only": true,
+          "contact_peers": false,
+          "real_delivery": false
+        },
+        "restricted_account": "report_blocked_keep_existing_wake",
+        "separate_permissions": true
       }
     },
     "archive_purpose": "plugin_creator_release_integrity_only"

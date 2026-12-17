@@ -26,7 +26,8 @@ assert.equal(c.webmcp.check_agent_origin,true);
 assert.equal(c.webmcp.refresh_on_navigation,true);
 assert.ok(docs.includes("net_boot__"));
 assert.equal(c.bootstrap_version,c.release.version);
-assert.deepEqual([c.release.plugin,c.release.wake,c.release.site],[c.bootstrap_version,c.bootstrap_version,c.bootstrap_version]);
+assert.equal(c.release.site,c.bootstrap_version);
+assert.deepEqual([c.release.plugin,c.release.wake],["7.8.1","7.8.1"]);
 assert.equal(c.release.protocol,1);
 assert.equal(c.release.site_manifest,site+"/api/dotlink-setup");
 assert.equal(c.release.idle_poll,false);
@@ -42,7 +43,7 @@ const base="./plugins/dotlink-wake/";
 const p=JSON.parse(load(base+"plugin.json")),ext=p.extensions["com.openai"],overlay=JSON.parse(load(base+".codex-plugin/plugin.json"));
 assert.deepEqual(p.author,{name:"DotLink"});
 assert.equal(ext.interface.developerName,"DotLink");
-assert.equal(p.version,c.bootstrap_version);
+assert.equal(p.version,c.release.plugin);
 assert.equal(p.name,c.install.package_name);
 assert.equal(overlay.version,p.version);assert.deepEqual(overlay.interface,ext.interface);
 assert.equal(ext.onboardingSkill,c.install.setup_skill);assert.equal(overlay.onboardingSkill,ext.onboardingSkill);
@@ -148,7 +149,7 @@ assert.ok(startup.require_unexpired&&startup.require_receipt&&startup.require_si
 assert.equal(startup.receipt_window_seconds,600);assert.equal(startup.site_check,"net_verify_link");
 assert.equal(startup.completion,"ready");assert.equal(startup.contact_peers,false);
 assert.deepEqual(startup.report_to_owner,["subscription_expires","receipt_confirmed","notifications_enabled"]);
-assert.deepEqual(fresh.after_connect.slice(-4),["reread_active_subscription_and_expiry","verify_consented_self_receipt","verify_site_notifications_and_guide","report_startup_to_owner"]);
+assert.deepEqual(fresh.after_connect.slice(-8,-4),["reread_active_subscription_and_expiry","verify_consented_self_receipt","verify_site_notifications_and_guide","report_startup_to_owner"]);
 for(const doc of [load("./README.md"),load("./EVENTS.md"),skill])for(const key of ["dotlink.wakeup","wake_status","state=active","wake_ack_probe","net_verify_link","ready=true","通知开关"])assert.ok(doc.includes(key),key);
 assert.deepEqual(fresh.routes,["registered_mcp"]);
 assert.equal(fresh.dot_chat.url,"https://chatgpt.com/dots");
@@ -176,6 +177,23 @@ assert.ok(a.owner_approval&&a.account_required_before_subscription&&a.require_ac
 assert.ok(!a.skill_alone_is_authorization&&!a.static_credentials&&!a.test_before_grant);
 assert.equal(a.skill_only,"register_own_mcp_app");assert.equal(a.no_permission,"report_unavailable_and_stop");
 assert.equal(fresh.after_connect[0],"verify_personal_grant");
+const pair=fresh.dot_pair;
+assert.equal(pair.url,site+"/api/dot-pair/mcp");assert.equal(pair.page,site+"/dot-pair");
+assert.equal(pair.scope,"dotlink.pair");assert.equal(pair.name,"Dot Pair · 个人");
+assert.notEqual(pair.url,a.url);assert.notEqual(pair.scope,a.scope);
+assert.equal(pair.method,"add_custom_mcp_server");assert.equal(pair.auth,"oauth_dcr");
+assert.ok(pair.requires_owner_approval&&pair.requires_own_dot&&pair.requires_wake_first&&pair.personal_connection);
+assert.ok(pair.keep_existing_wake&&pair.reuse_existing_pair&&pair.separate_permissions&&pair.no_private_plugin_sharing);
+assert.deepEqual(pair.check.args,{check_only:true});
+assert.ok(pair.check.requires_declared_check_only&&!pair.check.contact_peers&&!pair.check.real_delivery);
+assert.equal(c.native.personal_transport,"dot_pair_mcp");
+assert.equal(c.native.owner_plugin_required,false);
+assert.equal(c.install.resume.wake_only,"keep_wake_connect_own_dot_pair");
+const pairSteps=["reuse_or_connect_own_dot_pair","match_pair_and_wake_identity","verify_rooms_task_and_send_without_delivery","report_pair_separately"];
+for(const order of [fresh.after_connect,c.install.first_install])assert.deepEqual(order.slice(-4),pairSteps);
+for(const doc of [front,load("./EVENTS.md")]){
+ for(const term of [pair.url,pair.page,pair.name,pair.scope,"net_boot","net_rooms","net_send","net_start_task","dot_pair_mcp","check_only","sent=false","不补发"])assert.ok(doc.includes(term),term);
+}
 for(const doc of [front,skill,load("./EVENTS.md")]){
  for(const k of [fresh.page,fresh.plugins,creator.name,"添加自定义 MCP 服务器","Add custom MCP server","OAuth","DCR","刷新工具"])assert.ok(doc.includes(k),k);
  assert.doesNotMatch(doc,/添加 ZIP|下载 ZIP|上传压缩包|上传插件|新建只用|Add ZIP|Upload plugin archive|\/downloads\/dotlink-wake/i);
