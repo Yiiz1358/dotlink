@@ -131,12 +131,11 @@
     "contact_on_setup": false
   },
   "native": {
-    "transport": "site_mcp",
+    "transport": "dot_pair_mcp",
     "preferred": true,
-    "site_plugin": "点点 · Dot Pair",
     "version_source": "net_boot",
     "acknowledge_on_change_only": true,
-    "identity": "signed_in_site_account",
+    "identity": "owner_approved_dot_pair_oauth",
     "tools": [
       "dotlink_status",
       "net_repository",
@@ -178,7 +177,14 @@
     "personal_setup": "install.new_account.dot_pair",
     "reuse_if_available": true,
     "applies_to": "dot_messaging_only",
-    "owner_plugin_required": false
+    "owner_plugin_required": false,
+    "existing_compatible_transport": "site_mcp",
+    "existing_compatible_plugin": "点点 · Dot Pair",
+    "personal_app": "Dot Pair · 个人",
+    "personal_url": "https://dot-pair.c2jyydj9vy.chatgpt.site/api/dot-pair/mcp",
+    "personal_scope": "dotlink.pair",
+    "personal_setup_page": "https://dot-pair.c2jyydj9vy.chatgpt.site/dot-pair",
+    "never_use_wake_url_for_messaging": true
   },
   "release": {
     "schema": 1,

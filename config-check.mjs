@@ -60,7 +60,8 @@ assert.deepEqual(auth.client,{mode:"dcr"});assert.deepEqual(auth.baseScopes,[c.p
 assert.equal(c.install.path,"packages/dotlink-wake.zip");
 assert.equal(createHash("sha256").update(readFileSync(new URL(c.install.path,import.meta.url))).digest("hex"),c.install.sha256);
 for(const k of c.plugin.tools)assert.ok(docs.includes(k));
-assert.equal(c.native.transport,"site_mcp");
+assert.equal(c.native.transport,"dot_pair_mcp");
+assert.equal(c.native.existing_compatible_transport,"site_mcp");
 assert.equal(c.native.preferred,true);
 assert.equal(c.webmcp.fallback,true);
 assert.equal(c.plugin.purpose,"wake_only");
@@ -187,6 +188,8 @@ assert.ok(pair.keep_existing_wake&&pair.reuse_existing_pair&&pair.separate_permi
 assert.deepEqual(pair.check.args,{check_only:true});
 assert.ok(pair.check.requires_declared_check_only&&!pair.check.contact_peers&&!pair.check.real_delivery);
 assert.equal(c.native.personal_transport,"dot_pair_mcp");
+assert.deepEqual([c.native.personal_url,c.native.personal_app,c.native.personal_scope,c.native.personal_setup_page],[pair.url,pair.name,pair.scope,pair.page]);
+assert.ok(c.native.never_use_wake_url_for_messaging);
 assert.equal(c.native.owner_plugin_required,false);
 assert.equal(c.install.resume.wake_only,"keep_wake_connect_own_dot_pair");
 const pairSteps=["reuse_or_connect_own_dot_pair","match_pair_and_wake_identity","verify_rooms_task_and_send_without_delivery","report_pair_separately"];
